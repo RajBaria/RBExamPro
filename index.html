@@ -248,7 +248,7 @@
             <ul>
                 <li><strong>Account &amp; Profile Information:</strong> Full Name, Email Address, Mobile Number, and Authentication UID provided via Google Sign-In or Firebase Authentication to manage your student profile, test reports, and subscription status.</li>
                 <li><strong>Educational Activity &amp; User Content:</strong> Mock test scores, quiz accuracy reports, saved sticky notes, bookmarks, and messages/letters sent inside the optional Study Friends (Mitr) community feature.</li>
-                <li><strong>Approximate Location Data (Optional):</strong> Coarse/approximate location (~1 km accuracy, rounded to 2 decimal places) collected only when you explicitly grant location permission and use the optional "Nearby Study Friends" feature. We do <strong>not</strong> collect precise GPS coordinates or background location.</li>
+                <li><strong>Foreground Location Data (Optional):</strong> Device location (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) collected strictly in the foreground only when you grant location permission and open the optional "Study Friends (Mitr)" community feature. We do <strong>not</strong> collect background location, and your exact GPS coordinates, street address, or exact distance are never displayed to other users.</li>
                 <li><strong>Camera &amp; Voice Audio (Optional):</strong> Photos captured via Camera or voice spoken via Microphone only when you actively trigger the AI Writing/Photo Checker or Voice AI Tutor. Media is processed solely to generate your requested educational feedback.</li>
                 <li><strong>Device, Diagnostics &amp; Advertising Identifiers:</strong> Device model, OS version, single-device session identifier, crash diagnostics, and Google Advertising ID (for non-VIP ad delivery).</li>
             </ul>
@@ -264,7 +264,7 @@
             <ul>
                 <li><strong>Core Educational Delivery:</strong> To personalize study progress, save mock test results, sync bookmarks/notes, and deliver syllabus materials and PDFs.</li>
                 <li><strong>Account Security &amp; Single-Device Protection:</strong> To authenticate your identity via Firebase Authentication and prevent unauthorized simultaneous logins.</li>
-                <li><strong>Nearby Study Peers (Approximate Location):</strong> To sort and suggest nearby fellow exam aspirants using privacy-rounded (~1 km) approximate coordinates. Exact addresses and exact distances are never displayed to other users.</li>
+                <li><strong>Study Friends (Mitr) Proximity Discovery:</strong> To obtain a reliable foreground location fix and accurately sort fellow exam aspirants by geographic proximity (nearest peers first, with full peer list access for VIP members). Exact GPS coordinates, street addresses, and exact distances are never shown to other users, and location data is never used for advertising.</li>
                 <li><strong>AI Grammar &amp; Exam Assistance:</strong> To process your typed questions, voice queries, or photographed written answers through Google Gemini / Firebase AI Logic and return instant study guidance.</li>
                 <li><strong>Subscription Management &amp; Support:</strong> To activate and verify VIP or exam-wise plans purchased via Google Play Billing and respond to customer support inquiries.</li>
             </ul>
@@ -278,7 +278,7 @@
             </div>
             <p>All sensitive permissions are requested at runtime only when needed and can be revoked anytime in Android Settings:</p>
             <ul>
-                <li><strong>Approximate Location (<code>ACCESS_COARSE_LOCATION</code>):</strong> Optional; used only in the foreground to match nearby study friends within an approximate radius (~1 km). The app works fully for studying and mock tests even if location is denied.</li>
+                <li><strong>Foreground Location (<code>ACCESS_FINE_LOCATION</code> &amp; <code>ACCESS_COARSE_LOCATION</code>):</strong> Optional; used strictly in the foreground when you open the Study Friends (Mitr) section to reliably sort study peers by proximity. Background location is never accessed, and all study materials, PDFs, and mock tests work fully even if location permission is denied.</li>
                 <li><strong>Camera (<code>CAMERA</code>):</strong> Optional; used only when you choose to photograph handwritten essays or questions for AI evaluation.</li>
                 <li><strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Optional; used only when you tap the microphone button for voice-to-text queries in the AI study assistant.</li>
                 <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Optional; used to send exam syllabus updates, new mock tests, and important study notices.</li>
